@@ -1,0 +1,132 @@
+# Independent pure 2-Selmer sieve for the congruent number curves
+
+For positive squarefree $n$, the change of variables $(X,Y)=(nx,n^2y)$
+sends $ny^2=x^3-x$ isomorphically over $\mathbb Q$ to
+$E_n\colon Y^2=X^3-n^2X$. Use lower-case coordinates on this latter model.
+Put
+$s(n)=\dim_{\mathbb F_2}\operatorname{Sel}_2(E_n/\mathbb Q)-2$.
+The Kummer exact sequence gives
+$$
+s(n)=\operatorname{rank}E_n(\mathbb Q)+
+\dim_{\mathbb F_2}\operatorname{Sha}(E_n/\mathbb Q)[2],
+$$
+since all four points of order dividing 2 are rational. Thus rank three and
+nonzero $\operatorname{Sha}[2]$ imply $s(n)\ge4$. This is a necessary condition. It does
+not require finiteness of $\operatorname{Sha}$, a parity conjecture, or BSD.
+
+The matrix formula is due to P. Monsky in the appendix to D. R. Heath-Brown,
+*The size of Selmer groups for the congruent number problem. II*, Invent.
+Math. **118** (1994), 331–370. See also [Shenxing Zhang, §§1–2.1,
+equations (2.3)–(2.8)](https://faculty.hfut.edu.cn/_resources/group1/M00/00/1A/rB_zR2jNVJmARqweAAMM-d9kkeE917.pdf#page=5).
+The odd case below swaps both block rows and both block columns of (2.4).
+
+## Formula
+
+Write $n=2^e\prod_{i=1}^{k}p_i$ with $e=0,1$ and the $p_i$ distinct odd
+primes. Use additive Legendre symbols $[a]_p=(1-(a/p))/2$ for units at $p$.
+All matrices and vectors below are over $\mathbb F_2$. Set
+$$
+A_{ij}=[p_j]_{p_i}\quad(i\ne j),\qquad
+A_{ii}=\sum_{j\ne i} A_{ij},\qquad
+D_a=\operatorname{diag}([a]_{p_i}).
+$$
+Then $s(n)=\dim\ker M_e$ with
+$$
+M_0=\begin{pmatrix}A+D_{-2}&D_2\\ D_2&A+D_2\end{pmatrix},
+\qquad
+M_1=\begin{pmatrix}A^T+D_2&D_{-1}\\ D_2&A+D_2\end{pmatrix}.
+$$
+For $k=0$ the matrix is empty and the dimension is zero. For $k=1$
+the dimension is at most two. When $k=2$, dimension four requires
+the whole matrix to vanish. In either parity this is equivalent to
+$p_1,p_2\equiv1\pmod8$ and $(p_2/p_1)=1$, by quadratic reciprocity.
+
+## Derivation from the local Kummer images
+
+Use the standard split 2-descent coordinates $(x,x-n)$ in pairs of
+square classes. At the roots use the product of the other two differences
+for a vanishing coordinate. The points $(0,0),(n,0)$ give
+$T_0=(-1,-n)$ and $T_+=(n,2)$ respectively. At infinity the two signs
+must coincide. For odd $p\nmid n$, the three roots remain distinct modulo
+$p$. If $x$ is integral, at most one difference can have positive valuation,
+and its valuation must be even. For nonintegral $x$ all three valuations
+are equal and even. The local image therefore consists of unit pairs.
+It is the full set of four such classes. Indeed, the dimension of
+$E_n(\mathbb Q_p)/2E_n(\mathbb Q_p)$ is two for odd $p$ and three for
+$p=2$. This follows by taking an open subgroup isomorphic to $\mathbb Z_p$
+and applying the kernel-cokernel exact sequence for doubling to the
+finite quotient. The finite group's kernel and cokernel have equal size.
+
+For $p\mid n$ odd, the valuation pairs of $T_+,T_0$ are independent, so
+these generate the local image. At 2 an additional generator comes from
+$x=1/4$ for odd $n$ and $x=5$ for even $n$. The corresponding right sides
+$(1-16n^2)/64$ and $5(25-n^2)$ are squares over $\mathbb Q_2$, since their
+unit parts are $1\bmod8$. The new class is $(1,5)$ or $(5,5-n)$ respectively.
+For odd $n$, only $T_+$ has nonzero valuation pair and $T_0$ has first
+coordinate $-1$. For even $n$, the two torsion valuation pairs are
+independent. These facts give independence of the three local generators
+in each case, and also independence of the two global torsion images.
+
+For odd $n$, divide by torsion to make both coordinates positive and the
+second odd. The local image at 2 already forces the first to be odd.
+For even $n$, divide by torsion to make both odd. Each normalization is
+unique. Write the normalized pair as
+$$
+ \left((-1)^c\prod p_i^{r_i},\,(-1)^c\prod p_i^{t_i}\right).
+$$
+Put $d=D_{-1}\mathbf1$, $b=D_2\mathbf1$, and $h=d^T\mathbf1$. Then $c=0$
+for odd $n$. For even $n$, the first coordinate must be $1\bmod4$,
+so $c=d^T r$. At each odd $p_i\mid n$, compare the two unit parts
+with those of $T_+^{r_i}T_0^{t_i}$. This gives exactly
+$$
+ (A+eD_2)r+D_{-1}t+cd=0,\qquad
+ D_2r+(A+eD_2+D_{-1})t+cd=0.
+$$
+Quadratic reciprocity gives $A+A^T=dd^T+D_{-1}$, so
+$\mathbf1^T A=(1+h)d^T$. For odd $n$ the second equation and the sum of
+the two equations yield $M_0(t,r+t)^T=0$, where the argument denotes a
+stacked pair of column vectors. For even $n$ the first equation and the
+sum give $M_1(r,r+t)^T=0$. These changes of variables are invertible.
+
+It remains to check that the matrix equations imply all conditions at 2.
+For an odd unit $w$ the two bits given by its residue modulo 4 and the
+supplementary symbol $(2/w)$ determine its class modulo 8.
+For odd $n$, summing the odd-prime equations gives
+$d^Tt=(1+h)d^Tr$ and $b^Tr=h d^Tt=0$.
+The first coordinate is therefore $1$ or $-1$ modulo 8, and the second
+is $(-n)^{d^Tr}$ modulo 4. This is precisely the subgroup generated by
+$T_0$ and $(1,5)$. For even $n$ summing the two block rows of the matrix
+equation separately gives $d^T(r+t)=b^Tr$ and
+$b^Tt=(1+h)b^Tr$. The first coordinate is $1\bmod4$. The second has
+modulo-4 bit $c+d^Tt=b^Tr$ and supplementary bit $b^Tt=(1+h)b^Tr$.
+Since $5-n$ is $3\bmod8$ for $h=0$ and $7\bmod8$ for $h=1$, the pair
+is exactly $(5,5-n)^{b^Tr}$ in unit square classes. This proves the formula.
+
+## Reproducible computation
+
+Run `python audit/monsky_check.py` with Python 3.10 or newer.
+The script sieves the odd part of each integer by smallest prime factors.
+It computes the symbols by binary Jacobi reciprocity and forms the two
+sets of $k$ columns. For each half, it lists the XOR sum for every
+subset with multiplicity. A kernel element is exactly a pair of subsets
+with equal sums. The kernel cardinality is a power of two, so its binary
+length minus one gives the dimension exactly. An optional argument supplies a two-column TSV of the pairs $(n,s)$ for $s\ge4$ in increasing order. It is read only after the independent scan.
+
+| Pure dimension | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| All squarefree $1\le n\le488047$ | 72,864 | 129,332 | 72,576 | 18,909 | 2,892 | 121 | 1 |
+| Exactly two odd prime factors | 31,048 | 51,776 | 30,781 | 11,918 | 1,781 | 0 | 0 |
+
+There are 296,695 inputs and 3,014 rows with dimension at least four.
+The unique dimension-six input is $388841=17\cdot89\cdot257$.
+The endpoint $488047=7\cdot113\cdot617$ has dimension five.
+
+The optional `python -B audit/compare_all.py` checks the output of a
+second implementation in [descent.py](../descent.py). It checks all 64 local pairs
+for each of the eight possible square classes of $n$ at 2, checks the
+entire squarefree list with factorizations and every dimension, and
+tests the two-prime criterion directly by Euler's criterion.
+This second script requires the specified file. The independent sieve
+itself has no such dependency.
+
+All 28 integers in [OEIS A062694](https://oeis.org/A062694) through 488047 occur among the 121 rows of pure dimension five. The [point certificates](blocks.md) and [pairing computation](pairing.md) give rank three for each. Thus the 2-torsion of its Tate–Shafarevich group has dimension two.
